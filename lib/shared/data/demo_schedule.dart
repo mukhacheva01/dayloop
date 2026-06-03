@@ -1,0 +1,68 @@
+import '../../app/theme/app_colors.dart';
+import '../models/schedule_entry.dart';
+
+final demoSchedule = <ScheduleEntry>[
+  ScheduleEntry(
+    title: 'Утренняя прогулка',
+    timeRange: '07:30 - 07:50',
+    date: DateTime(2026, 6, 2),
+    kind: ScheduleKind.habit,
+    color: AppColors.sage,
+    isDone: true,
+    note: 'Короткий ритуал перед началом рабочего дня.',
+  ),
+  ScheduleEntry(
+    title: 'Стакан воды после пробуждения',
+    timeRange: '08:00 - 08:05',
+    date: DateTime(2026, 6, 2),
+    kind: ScheduleKind.habit,
+    color: AppColors.steel,
+    isDone: true,
+    note: 'Мягкий старт дня и первая маленькая победа.',
+  ),
+  ScheduleEntry(
+    title: 'Подготовить план недели',
+    timeRange: '10:30 - 11:00',
+    date: DateTime(2026, 6, 2),
+    kind: ScheduleKind.task,
+    color: AppColors.mauve,
+    isDone: false,
+    note: 'Определить фокус на ближайшие несколько дней.',
+  ),
+  ScheduleEntry(
+    title: 'Фокус-сессия без отвлечений',
+    timeRange: '18:30 - 19:15',
+    date: DateTime(2026, 6, 2),
+    kind: ScheduleKind.habit,
+    color: AppColors.forest,
+    isDone: false,
+    note: 'Один глубокий блок на важную задачу.',
+  ),
+  ScheduleEntry(
+    title: 'Созвон с командой',
+    timeRange: '11:00 - 11:30',
+    date: DateTime(2026, 6, 3),
+    kind: ScheduleKind.task,
+    color: AppColors.peach,
+    isDone: false,
+    note: 'Согласовать приоритеты и дедлайны.',
+  ),
+  ScheduleEntry(
+    title: 'Чтение перед сном',
+    timeRange: '21:30 - 21:50',
+    date: DateTime(2026, 6, 4),
+    kind: ScheduleKind.habit,
+    color: AppColors.mauve,
+    isDone: false,
+    note: 'Спокойное завершение дня без лишнего шума.',
+  ),
+  ScheduleEntry(
+    title: 'Оплатить сервисы',
+    timeRange: '16:00 - 16:20',
+    date: DateTime(2026, 6, 6),
+    kind: ScheduleKind.task,
+    color: AppColors.steel,
+    isDone: false,
+    note: 'Проверить подписки и закрыть обязательные платежи.',
+  ),
+];
