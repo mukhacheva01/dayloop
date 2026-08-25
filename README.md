@@ -1,19 +1,19 @@
 # Dayloop
 
-Personal planning app rebuilt as a production-style product.
+Production-style personal planning API with timezone-safe tasks, search, pagination, reminder scheduling and Docker.
+
+## Run
+
+docker compose up --build
+
+API docs: http://localhost:8001/docs
+Health: http://localhost:8001/health
 
 ## Architecture
 
-```
-Next.js App Router --> Typed API layer --> PostgreSQL
-                                     --> Redis (cache + jobs)
-                                     --> Worker (reminders, recurring)
-```
+Next.js client -> FastAPI -> PostgreSQL
+FastAPI -> Redis sorted set -> reminder worker
 
-## Planned
-- Recurring tasks, timezone-safe scheduling
-- Calendar mode, drag-and-drop
-- Optimistic updates with rollback
-- PostgreSQL migrations, seed data
-- Unit + Playwright tests
-- Docker Compose + CI/CD
+## Implemented
+
+CRUD, Pydantic validation, timezone normalization, filtering, pagination, indexes, Redis reminders, OpenAPI and PostgreSQL health checks.
