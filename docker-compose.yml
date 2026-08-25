@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://dayloop:dayloop@db:5432/dayloop
+      REDIS_URL: redis://redis:6379/0
+    ports: [8001:8000]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+  worker:
+    build: .
+    command: python app/worker.py
+    environment: { REDIS_URL: redis://redis:6379/0 }
+    depends_on: [redis]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: dayloop
+      POSTGRES_USER: dayloop
+      POSTGRES_PASSWORD: dayloop
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U dayloop -d dayloop]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
